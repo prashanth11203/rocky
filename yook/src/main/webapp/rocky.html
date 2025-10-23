@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sunny — Beautiful Homepage</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.08), transparent 9%),
+        var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:48px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:28px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      margin:0 auto;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:52px;
+      height:52px;
+      border-radius:12px;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:grid;
+      place-items:center;
+      box-shadow: 0 6px 20px rgba(6,8,20,0.6), inset 0 -6px 18px rgba(255,255,255,0.06);
+      font-weight:800;
+      font-size:20px;
+      color:white;
+    }
+    nav a{
+      color:var(--muted);
+      margin-left:18px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a.cta{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      padding:10px 14px;
+      border-radius:10px;
+      color:#051024;
+      margin-left:20px;
+      box-shadow:0 6px 18px rgba(6,8,20,0.6);
+    }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:36px;
+      border-radius:var(--radius);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+    .hero-left h1{
+      margin:0 0 12px 0;
+      font-size:36px;
+      line-height:1.03;
+      letter-spacing:-0.02em;
+    }
+    .tag{
+      display:inline-block;
+      background:var(--glass);
+      color:var(--muted);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      margin-bottom:18px;
+      font-size:13px;
+    }
+    .hero p{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size:15px;
+      max-width:60ch;
+    }
+    .hero-actions{display:flex;gap:12px;align-items:center}
+    .btn{
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#061025;
+      box-shadow: 0 8px 30px rgba(6,36,80,0.4);
+    }
+    .btn-ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+    /* Right panel: card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:18px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .status{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent2),var(--accent1));box-shadow:0 6px 16px rgba(6,8,20,0.6)}
+    .kbd{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:8px;font-weight:700;color:var(--muted);font-size:13px}
+
+    /* features */
+    .features{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:22px;
+    }
+    .feature{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+      padding:16px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .feature h4{margin:0 0 8px 0}
+    .feature p{margin:0;color:var(--muted);font-size:13px}
+
+    footer{
+      margin-top:22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .features{grid-template-columns:1fr}
+      .hero-left h1{font-size:28px}
+    }
+
+    /* subtle entrance */
+    .fade-up{opacity:0;transform:translateY(12px) scale(0.995);animation:fadeUp .7s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:800">Sunny</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Simple · Beautiful · Fast</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#get-started">Get Started</a>
+      </nav>
+    </header>
+
+    <main class="hero" role="main">
+      <div class="hero-left">
+        <span class="tag fade-up" style="animation-delay:0.05s">New • Spring 2025</span>
+        <h1 class="fade-up" style="animation-delay:0.12s">Design delightful experiences — without the complexity.</h1>
+        <p class="fade-up" style="animation-delay:0.2s">
+          Sunny helps teams ship polished web experiences faster. Intuitive components, clear defaults, and a tiny footprint let you prototype and launch — instantly.
+        </p>
+
+        <div class="hero-actions fade-up" style="animation-delay:0.28s">
+          <a class="btn btn-primary" href="#get-started">Get started — it's free</a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+
+        <div class="features" id="features" style="margin-top:26px">
+          <div class="feature fade-up" style="animation-delay:0.36s">
+            <h4>Speedy setup</h4>
+            <p>Install and ship quickly with minimal configuration and delightful defaults.</p>
+          </div>
+          <div class="feature fade-up" style="animation-delay:0.42s">
+            <h4>Accessible by default</h4>
+            <p>Built with inclusive patterns and keyboard-first interactions.</p>
+          </div>
+          <div class="feature fade-up" style="animation-delay:0.48s">
+            <h4>Modular & tiny</h4>
+            <p>Only include what you need. Zero bloat, maximum clarity.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card fade-up" style="animation-delay:0.12s">
+        <div class="status">
+          <div class="dot" aria-hidden="true"></div>
+          <div>
+            <div style="font-weight:700">Production</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px">All systems nominal</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:16px;align-items:center">
+          <div class="kbd">v1.2.3</div>
+          <div class="kbd">uptime 3d 4h</div>
+        </div>
+
+        <div style="margin-top:14px;border-radius:10px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);">
+          <div style="font-size:13px;color:var(--muted)">Quick actions</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+            <a class="btn btn-ghost" href="#get-started" style="text-align:left">Open dashboard</a>
+            <a class="btn btn-ghost" href="#contact" style="text-align:left">Contact support</a>
+          </div>
+        </div>
+
+        <footer style="margin-top:14px">
+          <div style="color:var(--muted);font-size:13px">Shared with ♥</div>
+          <div style="font-weight:700">v1.2</div>
+        </footer>
+      </aside>
+    </main>
+
+    <section id="get-started" style="margin-top:26px">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+        <div style="flex:1;min-width:260px">
+          <h3 style="margin:0 0 8px 0">Ready to build something beautiful?</h3>
+          <p style="margin:0;color:var(--muted)">Try Sunny for free — prototype fast, iterate faster, and delight your users.</p>
+        </div>
+
+        <form id="contact" action="#" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input aria-label="email" required type="email" placeholder="you@company.com"
+                 style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:inherit;outline:none;min-width:240px">
+          <button class="btn btn-primary" type="submit">Get access</button>
+        </form>
+      </div>
+
+      <div style="margin-top:20px;color:var(--muted);font-size:13px">
+        <strong>Note:</strong> This is a demo homepage. Replace text, colors, and links to fit your brand.
+      </div>
+    </section>
+
+    <footer style="margin-top:34px;border-top:1px solid rgba(255,255,255,0.02);padding-top:18px;display:flex;justify-content:space-between;align-items:center">
+      <div style="color:var(--muted)">© <span id="year"></span> Sunny Inc.</div>
+      <div style="color:var(--muted)">Made with design care • <a href="#" style="color:var(--muted);text-decoration:underline">Privacy</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // small niceties
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // gentle focus ring for keyboard users
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+
+    // fake submit (demo)
+    document.querySelector('form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = this.querySelector('input[type=email]').value;
+      alert('Thanks — ' + (email || 'we got your request!'));
+      this.reset();
+    });
+
+    // animate entrance
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.fade-up').forEach((el, i) => {
+        el.style.animationDelay = (i * 60 + 120) + 'ms';
+      });
+    });
+  </script>
+</body>
+</html>
